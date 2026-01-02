@@ -1,0 +1,59 @@
+@extends('layouts.app')
+
+@section('title', '- Programs')
+
+@section('header')
+<div class="jumbotron jumbotron-fluid page-header position-relative overlay-bottom" style="margin-bottom: 90px;">
+    <div class="container text-center py-5">
+        <h1 class="text-white display-1">Programs</h1>
+        <div class="d-inline-flex text-white mb-3">
+            <p class="m-0 text-uppercase"><a class="text-white" href="{{ route('home') }}">Home</a></p>
+            <i class="fa fa-angle-double-right pt-1 px-3"></i>
+            <p class="m-0 text-uppercase">Programs</p>
+        </div>
+    </div>
+  </div>
+@endsection
+
+@section('content')
+<div class="container py-5">
+    <div class="row mx-0 justify-content-center">
+        <div class="col-lg-8">
+            <div class="section-title text-center position-relative mb-5">
+                <h6 class="d-inline-block position-relative text-secondary text-uppercase pb-2">Our Programs</h6>
+                <h1 class="display-4">Explore Our Program Pathways</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        @forelse ($programs as $program)
+            <div class="col-lg-4 col-md-6 pb-4">
+                <a class="courses-list-item position-relative d-block overflow-hidden mb-2" href="{{ route('programs.show', $program) }}">
+                    @php $img = $program->thumbnail ? asset('storage/' . $program->thumbnail) : asset('vendor/edukate/img/header.jpg'); @endphp
+                    <img class="img-fluid" src="{{ $img }}" alt="{{ $program->name }}">
+                    <div class="courses-text">
+                        <h4 class="text-center text-white px-3">{{ $program->name }}</h4>
+                        <div class="border-top w-100 mt-3">
+                            <div class="d-flex justify-content-between p-4">
+                                <span class="text-white"><i class="fa fa-layer-group mr-2"></i>{{ $program->courses_count }} {{ Str::plural('Course', $program->courses_count) }}</span>
+                                <span class="text-white"><i class="fa fa-angle-right mr-2"></i>View</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        @empty
+            <div class="col-12 text-center py-5">
+                <p class="text-muted lead">No programs available at the moment.</p>
+            </div>
+        @endforelse
+    </div>
+
+    @if ($programs->hasPages())
+        <div class="d-flex justify-content-center mt-4">
+            {{ $programs->links('pagination::bootstrap-4') }}
+        </div>
+    @endif
+</div>
+@endsection
